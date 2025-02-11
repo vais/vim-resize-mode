@@ -34,9 +34,9 @@ function! s:exit_mode(c, match_id) abort
   " Clear our highlighting
   call matchdelete(a:match_id)
 
-  " Not sure why, but couldn't get calling `echo` directly here to
-  " update the command line working. Do it later with feedkeys.
-  call feedkeys(":echo\<CR>", 'nt')
+  " Clear the -- RESIZE -- message
+  echo ''
+  redraw
 
   " getchar() sometimes returns a number, sometimes a string. If it's a
   " number, convert for passing into feedkeys.
